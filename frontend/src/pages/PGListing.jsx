@@ -12,8 +12,16 @@ export default function PGListing() {
   const initialCity = params.get("city") || "";
   const initialMax = Number(params.get("maxPrice")) || 20000;
   const initialType = params.get("type") || "";
+  const qParam = (params.get("q") || "").trim();
 
-  const [city, setCity] = useState(initialCity);
+  // If the free-text q matches a known city, seed the city filter.
+  const seededCity = useMemo(() => {
+    if (initialCity) return initialCity;
+    const match = CITIES.find((c) => c.toLowerCase() === qParam.toLowerCase());
+    return match || "";
+  }, [initialCity, qParam]);
+
+  const [city, setCity] = useState(seededCity);
   const [maxPrice, setMaxPrice] = useState(initialMax);
   const [type, setType] = useState(initialType);
   const [sharing, setSharing] = useState("");
@@ -33,10 +41,18 @@ export default function PGListing() {
     if (city) q.set("city", city);
     if (maxPrice && maxPrice < 20000) q.set("maxPrice", String(maxPrice));
     if (type) q.set("type", type);
+    if (qParam && !city) q.set("q", qParam);
     setParams(q, { replace: true });
-  }, [city, maxPrice, type, setParams]);
+  }, [city, maxPrice, type, qParam, setParams]);
+
+  const textMatch = (p) => {
+    if (!qParam || city) return true;
+    const hay = `${p.title} ${p.location} ${p.city}`.toLowerCase();
+    return hay.includes(qParam.toLowerCase());
+  };
 
   const filtered = pgs.filter((p) => {
+    if (!textMatch(p)) return false;
     if (city && p.city !== city) return false;
     if (type && p.type !== type) return false;
     if (sharing && p.sharing !== sharing) return false;

@@ -24,6 +24,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/listings" element={<PGListing />} />
+            <Route path="/search" element={<PGListing />} />
             <Route path="/pg/:id" element={<PGDetails />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/chat" element={<Chat />} />

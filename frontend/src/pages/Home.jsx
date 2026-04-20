@@ -1,12 +1,12 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PGCard } from "@/components/PGCard";
 import { ExpertHelpWidget } from "@/components/ExpertHelpWidget";
+import { SearchBar } from "@/components/search/SearchBar";
 import { dataStore } from "@/context/AuthContext";
 import { CITIES } from "@/data/mockData";
-import { ArrowRight, BedDouble, IndianRupee, MapPin, Search, ShieldCheck, Soup, Sparkles, Star, Users } from "lucide-react";
+import { ArrowRight, IndianRupee, ShieldCheck, Soup, Sparkles, Star, Users } from "lucide-react";
 
 const HERO_IMG = "https://images.unsplash.com/photo-1617341623760-1919df79274c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBhcGFydG1lbnQlMjBidWlsZGluZyUyMGV4dGVyaW9yfGVufDB8fHx8MTc3NjYyODQ0Mnww&ixlib=rb-4.1.0&q=85";
 const STUDENTS_IMG = "https://images.pexels.com/photos/6684600/pexels-photo-6684600.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940";
@@ -14,21 +14,9 @@ const FOOD_IMG = "https://images.pexels.com/photos/5775684/pexels-photo-5775684.
 
 export default function Home() {
   const nav = useNavigate();
-  const [city, setCity] = useState("");
-  const [budget, setBudget] = useState("");
-  const [type, setType] = useState("");
 
   const allPGs = dataStore.getPGs().filter((p) => p.status === "approved");
   const featured = allPGs.filter((p) => p.featured).slice(0, 6);
-
-  const onSearch = (e) => {
-    e.preventDefault();
-    const q = new URLSearchParams();
-    if (city) q.set("city", city);
-    if (budget) q.set("maxPrice", budget);
-    if (type) q.set("type", type);
-    nav(`/listings?${q.toString()}`);
-  };
 
   return (
     <div className="bg-[#F9FAFB]">
@@ -51,62 +39,10 @@ export default function Home() {
             Hand-vetted PGs, hostels & mess services — transparent pricing, real resident reviews, and home-cooked meals included.
           </p>
 
-          {/* Search card */}
-          <form
-            onSubmit={onSearch}
-            className="mt-10 grid max-w-4xl gap-3 rounded-2xl bg-white p-3 shadow-[0_30px_60px_rgba(4,120,87,0.25)] sm:grid-cols-[1.3fr_1fr_1fr_auto]"
-            data-testid="home-search-form"
-          >
-            <div className="flex items-center gap-2 rounded-xl px-4 py-3 hover:bg-gray-50">
-              <MapPin className="h-4 w-4 text-emerald-700" />
-              <select
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                className="w-full bg-transparent text-sm font-medium text-gray-800 outline-none"
-                data-testid="home-search-city"
-              >
-                <option value="">Where to?</option>
-                {CITIES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-            </div>
-            <div className="flex items-center gap-2 rounded-xl px-4 py-3 hover:bg-gray-50 border-l sm:border-l-gray-200">
-              <IndianRupee className="h-4 w-4 text-emerald-700" />
-              <select
-                value={budget}
-                onChange={(e) => setBudget(e.target.value)}
-                className="w-full bg-transparent text-sm font-medium text-gray-800 outline-none"
-                data-testid="home-search-budget"
-              >
-                <option value="">Max budget</option>
-                <option value="8000">Under ₹8,000</option>
-                <option value="12000">Under ₹12,000</option>
-                <option value="20000">Under ₹20,000</option>
-              </select>
-            </div>
-            <div className="flex items-center gap-2 rounded-xl px-4 py-3 hover:bg-gray-50 border-l sm:border-l-gray-200">
-              <BedDouble className="h-4 w-4 text-emerald-700" />
-              <select
-                value={type}
-                onChange={(e) => setType(e.target.value)}
-                className="w-full bg-transparent text-sm font-medium text-gray-800 outline-none"
-                data-testid="home-search-type"
-              >
-                <option value="">Any type</option>
-                <option>Boys PG</option>
-                <option>Girls PG</option>
-                <option>Co-living</option>
-              </select>
-            </div>
-            <button
-              type="submit"
-              className="flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
-              data-testid="home-search-submit"
-            >
-              <Search className="h-4 w-4" /> Search
-            </button>
-          </form>
+          {/* OYO-style composed search bar */}
+          <div className="mt-10 max-w-5xl">
+            <SearchBar />
+          </div>
 
           <div className="mt-8 flex flex-wrap gap-6 text-sm text-emerald-50/90">
             <div className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-orange-300" /> Verified owners</div>
