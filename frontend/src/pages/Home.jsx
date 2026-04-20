@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PGCard } from "@/components/PGCard";
+import { ExpertHelpWidget } from "@/components/ExpertHelpWidget";
 import { dataStore } from "@/context/AuthContext";
 import { CITIES } from "@/data/mockData";
 import { ArrowRight, BedDouble, IndianRupee, MapPin, Search, ShieldCheck, Soup, Sparkles, Star, Users } from "lucide-react";
@@ -217,6 +218,7 @@ export default function Home() {
       </section>
 
       <Footer />
+      <ExpertHelpWidget />
     </div>
   );
 }

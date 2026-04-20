@@ -12,6 +12,8 @@ import OwnerDashboard from "@/pages/OwnerDashboard";
 import OwnerAddEditPG from "@/pages/OwnerAddEditPG";
 import OwnerBookings from "@/pages/OwnerBookings";
 import AdminDashboard from "@/pages/AdminDashboard";
+import Chat from "@/pages/Chat";
+import Call from "@/pages/Call";
 
 function App() {
   return (
@@ -24,6 +26,8 @@ function App() {
             <Route path="/listings" element={<PGListing />} />
             <Route path="/pg/:id" element={<PGDetails />} />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/chat" element={<Chat />} />
+            <Route path="/call" element={<Call />} />
             <Route
               path="/my-bookings"
               element={

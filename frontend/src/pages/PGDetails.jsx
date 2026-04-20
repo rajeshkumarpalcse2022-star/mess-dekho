@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ExpertHelpWidget } from "@/components/ExpertHelpWidget";
 import { dataStore, useAuth } from "@/context/AuthContext";
 import { Calendar, Check, MapPin, Soup, Star, Wifi, Wind } from "lucide-react";
 
@@ -264,6 +265,7 @@ export default function PGDetails() {
         </div>
       </section>
       <Footer />
+      <ExpertHelpWidget />
     </div>
   );
 }
